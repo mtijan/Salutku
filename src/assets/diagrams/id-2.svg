@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 524" width="960" height="524" role="img" aria-label="Diagram Komponen UML — Arsitektur Internal">
+  <title>Diagram Komponen UML — Arsitektur Internal</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B3D2E"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B88E2E"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: 700 18px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; }
+      .sub { font: 500 12px 'Inter', 'Segoe UI', sans-serif; fill: #4B6159; }
+      .box { fill: #F4F8F6; stroke: #0B3D2E; stroke-width: 1.6; rx: 10; }
+      .boxCore { fill: #0B3D2E; stroke: #D4AF37; stroke-width: 2; rx: 14; }
+      .boxGold { fill: #FBF6E6; stroke: #C49835; stroke-width: 1.6; rx: 10; }
+      .boxWarn { fill: #FFF1F2; stroke: #BE123C; stroke-width: 1.5; rx: 10; }
+      .boxGroup { fill: #FAFCFB; stroke: #B8C9C2; stroke-width: 1.4; stroke-dasharray: 6 4; rx: 12; }
+      .lbl { font: 700 13px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; text-anchor: middle; }
+      .lblW { font: 700 14px 'Inter', 'Segoe UI', sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .lblSub { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #3E544C; text-anchor: middle; }
+      .lblSubW { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #FAF0C8; text-anchor: middle; }
+      .edge { stroke: #0B3D2E; stroke-width: 1.7; fill: none; marker-end: url(#arr); }
+      .edgeG { stroke: #B88E2E; stroke-width: 1.7; fill: none; marker-end: url(#arrGold); }
+      .edgeDash { stroke: #4B6159; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arr); }
+      .elbl { font: 600 10.5px 'Inter', 'Segoe UI', sans-serif; fill: #2D423B; text-anchor: middle; }
+      .mono { font: 600 10px 'JetBrains Mono', Consolas, monospace; fill: #855E14; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="524"/>
+  <text x="32" y="38" class="title">Diagram Komponen UML — Arsitektur Internal</text>
+  <text x="32" y="56" class="sub">Pemisahan lapisan klien, router/use-case FastAPI, dan SQLite (Single-Service VPS)</text>
+  <line x1="32" y1="68" x2="928" y2="68" stroke="#DCE5E0" stroke-width="1"/>
+  
+    <!-- Layer 1 -->
+    <rect x="32" y="88" width="896" height="104" class="boxGroup"/>
+    <text x="48" y="108" class="mono" style="text-anchor:start;">01 · LAPISAN KLIEN</text>
+    <rect x="110" y="118" width="320" height="58" class="box"/>
+    <text x="270" y="144" class="lbl">Portal Mahasiswa Publik</text>
+    <text x="270" y="161" class="lblSub">HTML / CSS Modular / Vanilla ES Modules (/)</text>
+    <rect x="530" y="118" width="320" height="58" class="boxGold"/>
+    <text x="690" y="144" class="lbl">Dasbor Admin SPA</text>
+    <text x="690" y="161" class="lblSub">React 19 + Vite · 11 Halaman (/admin)</text>
+
+    <!-- Layer 2 -->
+    <rect x="32" y="222" width="896" height="148" class="boxGroup"/>
+    <text x="48" y="242" class="mono" style="text-anchor:start;">02 · FASTAPI SERVICE (PYTHON + UVICORN)</text>
+    <rect x="56" y="254" width="190" height="96" class="box"/>
+    <text x="151" y="286" class="lbl">Keamanan &amp; Middleware</text>
+    <text x="151" y="304" class="lblSub">CSP Adaptif per Route</text>
+    <text x="151" y="320" class="lblSub">Rate Limit Dual-Layer</text>
+    <text x="151" y="336" class="lblSub">HttpOnly + PBKDF2</text>
+
+    <rect x="276" y="254" width="190" height="96" class="boxCore"/>
+    <text x="371" y="286" class="lblW">9 API Routers</text>
+    <text x="371" y="304" class="lblSubW">lookup · auth · billing</text>
+    <text x="371" y="320" class="lblSubW">students · imports · audit</text>
+    <text x="371" y="336" class="lblSubW">reports · master · users</text>
+
+    <rect x="496" y="254" width="190" height="96" class="box"/>
+    <text x="591" y="286" class="lbl">3 Use Cases &amp; Services</text>
+    <text x="591" y="304" class="lblSub">lookup · reporting</text>
+    <text x="591" y="320" class="lblSub">import_workbook</text>
+    <text x="591" y="336" class="lblSub">Domain Validasi Murni</text>
+
+    <rect x="716" y="254" width="188" height="96" class="boxGold"/>
+    <text x="810" y="286" class="lbl">Engine Impor &amp; Ekspor</text>
+    <text x="810" y="304" class="lblSub">OpenPyXL / CSV UTF-8</text>
+    <text x="810" y="320" class="lblSub">Proteksi XML DTD/XXE</text>
+    <text x="810" y="336" class="lblSub">CSV / XLSX / PDF</text>
+
+    <!-- Layer 3 -->
+    <rect x="32" y="400" width="896" height="100" class="boxGroup"/>
+    <text x="48" y="420" class="mono" style="text-anchor:start;">03 · LAPISAN DATA &amp; INTEGRITAS</text>
+    <rect x="80" y="432" width="230" height="52" class="box"/>
+    <text x="195" y="456" class="lbl">students &amp; bills</text>
+    <text x="195" y="472" class="lblSub">54 Prodi · Periode · Aktivasi</text>
+    <rect x="365" y="432" width="230" height="52" class="boxGold"/>
+    <text x="480" y="456" class="lbl">payment_transactions</text>
+    <text x="480" y="472" class="lblSub">Append-Only + payment_requests</text>
+    <rect x="650" y="432" width="230" height="52" class="box"/>
+    <text x="765" y="456" class="lbl">import_batches &amp; audit</text>
+    <text x="765" y="472" class="lblSub">Karantina Issue &amp; Lookup Hash</text>
+
+    <!-- Connectors -->
+    <path d="M 270 176 L 330 250" class="edge"/>
+    <path d="M 690 176 L 410 250" class="edgeG"/>
+    <path d="M 246 302 L 272 302" class="edge"/>
+    <path d="M 466 302 L 492 302" class="edge"/>
+    <path d="M 686 302 L 712 302" class="edgeG"/>
+    <path d="M 550 350 L 210 428" class="edge"/>
+    <path d="M 591 350 L 480 428" class="edgeG"/>
+    <path d="M 640 350 L 755 428" class="edge"/>
+    
+</svg>

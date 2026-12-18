@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-label="Public Bill Lookup Activity Diagram">
+  <title>Public Bill Lookup Activity Diagram</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B3D2E"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B88E2E"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: 700 18px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; }
+      .sub { font: 500 12px 'Inter', 'Segoe UI', sans-serif; fill: #4B6159; }
+      .box { fill: #F4F8F6; stroke: #0B3D2E; stroke-width: 1.6; rx: 10; }
+      .boxCore { fill: #0B3D2E; stroke: #D4AF37; stroke-width: 2; rx: 14; }
+      .boxGold { fill: #FBF6E6; stroke: #C49835; stroke-width: 1.6; rx: 10; }
+      .boxWarn { fill: #FFF1F2; stroke: #BE123C; stroke-width: 1.5; rx: 10; }
+      .boxGroup { fill: #FAFCFB; stroke: #B8C9C2; stroke-width: 1.4; stroke-dasharray: 6 4; rx: 12; }
+      .lbl { font: 700 13px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; text-anchor: middle; }
+      .lblW { font: 700 14px 'Inter', 'Segoe UI', sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .lblSub { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #3E544C; text-anchor: middle; }
+      .lblSubW { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #FAF0C8; text-anchor: middle; }
+      .edge { stroke: #0B3D2E; stroke-width: 1.7; fill: none; marker-end: url(#arr); }
+      .edgeG { stroke: #B88E2E; stroke-width: 1.7; fill: none; marker-end: url(#arrGold); }
+      .edgeDash { stroke: #4B6159; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arr); }
+      .elbl { font: 600 10.5px 'Inter', 'Segoe UI', sans-serif; fill: #2D423B; text-anchor: middle; }
+      .mono { font: 600 10px 'JetBrains Mono', Consolas, monospace; fill: #855E14; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="456"/>
+  <text x="32" y="38" class="title">Public Bill Lookup Activity Diagram</text>
+  <text x="32" y="56" class="sub">Payload minimization, per-IP rate limit, balance aggregation, and isolated per-VA deadlines</text>
+  <line x1="32" y1="68" x2="928" y2="68" stroke="#DCE5E0" stroke-width="1"/>
+  
+    <circle cx="90" cy="210" r="14" fill="#0B3D2E"/>
+    <path d="M 104 210 L 146 210" class="edge"/>
+
+    <rect x="150" y="176" width="160" height="68" class="box"/>
+    <text x="230" y="206" class="lbl">Enter 9-digit NIM</text>
+    <text x="230" y="224" class="lblSub">Client format check</text>
+
+    <path d="M 310 210 L 352 210" class="edge"/>
+
+    <!-- Decision Diamond -->
+    <polygon points="430,158 504,210 430,262 356,210" fill="#FBF6E6" stroke="#C49835" stroke-width="1.8"/>
+    <text x="430" y="206" class="lbl" style="font-size:11.5px;">Rate Limit</text>
+    <text x="430" y="222" class="lblSub" style="font-size:10px;">&amp; Valid NIM?</text>
+
+    <!-- No branch -->
+    <path d="M 430 262 L 430 330" class="edge"/>
+    <text x="462" y="300" class="elbl">No</text>
+    <rect x="330" y="334" width="200" height="66" class="boxWarn"/>
+    <text x="430" y="362" class="lbl" style="fill:#9F1239;">Safe Generic Error</text>
+    <text x="430" y="380" class="lblSub">400 / 404 / 429 + Hash Log</text>
+
+    <!-- Yes branch -->
+    <path d="M 504 210 L 552 210" class="edgeG"/>
+    <text x="528" y="200" class="elbl">Yes</text>
+
+    <rect x="556" y="168" width="176" height="84" class="boxCore"/>
+    <text x="644" y="198" class="lblW">Fetch Active Bills</text>
+    <text x="644" y="216" class="lblSubW">Aggregate total &amp; status</text>
+    <text x="644" y="234" class="lblSubW">Isolate per-VA deadline</text>
+
+    <path d="M 732 210 L 774 210" class="edgeG"/>
+
+    <rect x="778" y="168" width="146" height="84" class="box"/>
+    <text x="851" y="198" class="lbl">Render Cards</text>
+    <text x="851" y="216" class="lblSub">Breakdown + BRIVA</text>
+    <text x="851" y="234" class="lblSub">5 Payment Channels</text>
+
+    <!-- Log Note -->
+    <rect x="556" y="334" width="368" height="66" class="boxGroup"/>
+    <text x="740" y="362" class="lbl" style="font-size:12px;">Public Privacy &amp; Audit</text>
+    <text x="740" y="380" class="lblSub">Stores only hashed NIM in lookup_logs · no address/email/phone</text>
+    <path d="M 644 252 L 644 330" class="edgeDash"/>
+    
+</svg>

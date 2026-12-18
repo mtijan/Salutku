@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="DFD Level 0 — SALUTKU Context Diagram">
+  <title>DFD Level 0 — SALUTKU Context Diagram</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B3D2E"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B88E2E"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: 700 18px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; }
+      .sub { font: 500 12px 'Inter', 'Segoe UI', sans-serif; fill: #4B6159; }
+      .box { fill: #F4F8F6; stroke: #0B3D2E; stroke-width: 1.6; rx: 10; }
+      .boxCore { fill: #0B3D2E; stroke: #D4AF37; stroke-width: 2; rx: 14; }
+      .boxGold { fill: #FBF6E6; stroke: #C49835; stroke-width: 1.6; rx: 10; }
+      .boxWarn { fill: #FFF1F2; stroke: #BE123C; stroke-width: 1.5; rx: 10; }
+      .boxGroup { fill: #FAFCFB; stroke: #B8C9C2; stroke-width: 1.4; stroke-dasharray: 6 4; rx: 12; }
+      .lbl { font: 700 13px 'Inter', 'Segoe UI', sans-serif; fill: #07291F; text-anchor: middle; }
+      .lblW { font: 700 14px 'Inter', 'Segoe UI', sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .lblSub { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #3E544C; text-anchor: middle; }
+      .lblSubW { font: 500 11px 'Inter', 'Segoe UI', sans-serif; fill: #FAF0C8; text-anchor: middle; }
+      .edge { stroke: #0B3D2E; stroke-width: 1.7; fill: none; marker-end: url(#arr); }
+      .edgeG { stroke: #B88E2E; stroke-width: 1.7; fill: none; marker-end: url(#arrGold); }
+      .edgeDash { stroke: #4B6159; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arr); }
+      .elbl { font: 600 10.5px 'Inter', 'Segoe UI', sans-serif; fill: #2D423B; text-anchor: middle; }
+      .mono { font: 600 10px 'JetBrains Mono', Consolas, monospace; fill: #855E14; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="500"/>
+  <text x="32" y="38" class="title">DFD Level 0 — SALUTKU Context Diagram</text>
+  <text x="32" y="56" class="sub">Public portal, internal admin, and storage boundaries (Portfolio Edition)</text>
+  <line x1="32" y1="68" x2="928" y2="68" stroke="#DCE5E0" stroke-width="1"/>
+  
+    <!-- Actors Left -->
+    <rect x="44" y="128" width="190" height="72" class="box"/>
+    <text x="139" y="158" class="lbl">UT Student</text>
+    <text x="139" y="176" class="lblSub">Public access (no login)</text>
+
+    <rect x="44" y="252" width="190" height="72" class="box"/>
+    <text x="139" y="282" class="lbl">Operational Admin</text>
+    <text x="139" y="300" class="lblSub">Finance, Academic, Viewer</text>
+
+    <rect x="44" y="376" width="190" height="72" class="boxGold"/>
+    <text x="139" y="406" class="lbl">Super Admin</text>
+    <text x="139" y="424" class="lblSub">Accounts &amp; Audit Logs</text>
+
+    <!-- Core System -->
+    <rect x="360" y="196" width="240" height="184" class="boxCore"/>
+    <text x="480" y="268" class="lblW" style="font-size:18px;letter-spacing:1.2px;">SALUTKU</text>
+    <text x="480" y="290" class="lblSubW">Public Portal + Admin SPA</text>
+    <text x="480" y="310" class="lblSubW">FastAPI · RBAC · Rate Limit</text>
+    <text x="480" y="334" class="lblSubW" style="opacity:0.85;">Schema v11 · 9 Routers</text>
+
+    <!-- Stores Right -->
+    <rect x="726" y="148" width="190" height="76" class="box"/>
+    <text x="821" y="180" class="lbl">SQLite (v11)</text>
+    <text x="821" y="198" class="lblSub">18 Tables + Ledger + Audit</text>
+
+    <rect x="726" y="268" width="190" height="76" class="box"/>
+    <text x="821" y="300" class="lbl">File Storage &amp; Backup</text>
+    <text x="821" y="318" class="lblSub">Staging imports &amp; backups</text>
+
+    <rect x="726" y="388" width="190" height="60" class="boxGold"/>
+    <text x="821" y="414" class="lbl">WhatsApp Support</text>
+    <text x="821" y="431" class="lblSub">Server-configured redirect</text>
+
+    <!-- Flows -->
+    <path d="M 234 154 L 356 244" class="edge"/>
+    <text x="292" y="182" class="elbl">9-digit NIM</text>
+    <path d="M 356 266 L 234 176" class="edgeG"/>
+    <text x="288" y="232" class="elbl">Balance &amp; BRIVA</text>
+
+    <path d="M 234 282 L 356 282" class="edge"/>
+    <text x="295" y="274" class="elbl">CRUD / XLSX</text>
+    <path d="M 356 300 L 234 300" class="edgeG"/>
+    <text x="295" y="314" class="elbl">Preview &amp; Recaps</text>
+
+    <path d="M 234 404 L 356 336" class="edge"/>
+    <text x="294" y="362" class="elbl">Manage Roles</text>
+    <path d="M 356 356 L 234 424" class="edgeG"/>
+    <text x="302" y="408" class="elbl">Audit Logs</text>
+
+    <path d="M 600 248 L 722 186" class="edge"/>
+    <text x="660" y="204" class="elbl">Atomic SQL</text>
+    <path d="M 600 296 L 722 306" class="edgeDash"/>
+    <text x="660" y="290" class="elbl">Hot Backup</text>
+    <path d="M 600 344 L 722 414" class="edgeG"/>
+    <text x="668" y="370" class="elbl">GET /support</text>
+    
+</svg>

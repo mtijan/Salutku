@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SALUTKU Monochrome">
+  <title>SALUTKU · Hexagonal Folio Crest · Monochrome</title>
+  <defs>
+    <clipPath id="sk-mc">
+      <path d="M 30 5.2 Q 32 4 34 5.2 L 55 17.3 Q 57 18.4 57 20.8 L 57 43.2 Q 57 45.6 55 46.7 L 34 58.8 Q 32 60 30 58.8 L 9 46.7 Q 7 45.6 7 43.2 L 7 20.8 Q 7 18.4 9 17.3 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sk-mc)">
+    <rect x="4" y="2" width="56" height="60" fill="#0F172A"/>
+    <polygon points="32,3 59,18.6 59,32.6" fill="#475569"/>
+  </g>
+  <path d="M 30.8 14.8 L 18 22.2 L 18 32.2 L 36.2 41.2 L 36.2 43.4 L 33.2 45.1 L 33.2 50.6 L 46 43.2 L 46 33.2 L 27.8 24.2 L 27.8 22.0 L 30.8 20.3 Z" fill="#FFFFFF"/>
+  <polygon points="33.2,14.8 46,22.2 46,29.4 33.2,22.0" fill="#E2E8F0"/>
+  <polygon points="30.8,50.6 18,43.2 18,36.0 30.8,43.4" fill="#CBD5E1"/>
+</svg>

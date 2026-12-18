@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" width="1440" height="640">
+  <style>
+    .wave-a { animation: flow-a 18s linear infinite; }
+    .wave-b { animation: flow-b 26s linear infinite; }
+    @keyframes flow-a {
+      from { transform: translateX(0); }
+      to { transform: translateX(-1440px); }
+    }
+    @keyframes flow-b {
+      from { transform: translateX(-1440px); }
+      to { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-a, .wave-b { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B3D2E" stop-opacity="0.11"/>
+      <stop offset="0.52" stop-color="#D4AF37" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#135944" stop-opacity="0.13"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="waves">
+      <path class="wave-b" fill="#FFFFFF" fill-opacity="0.5" d="M0 132 C262 132 458 34 720 34 C982 34 1178 132 1440 132 C1702 132 1898 34 2160 34 C2422 34 2618 132 2880 132 V640 H0Z"/>
+      <path class="wave-a" fill="#FFFFFF" fill-opacity="0.82" d="M0 18 C262 18 458 148 720 148 C982 148 1178 18 1440 18 C1702 18 1898 148 2160 148 C2422 148 2618 18 2880 18 V640 H0Z"/>
+    </mask>
+  </defs>
+  <rect width="1440" height="640" fill="#FFFFFF"/>
+  <rect width="1440" height="640" fill="url(#wave)" mask="url(#waves)"/>
+  <rect width="1440" height="640" fill="url(#fade)"/>
+</svg>

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   SALUTKU-Portfolio — BRD/PRD Requirements Reader & Print Stylesheet
+   ========================================================================== */
+
+.document-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+}
+
+.requirements .reader-toc {
+  max-height: calc(100dvh - var(--header-height) - 3rem);
+  overflow-y: auto;
+}
+
+.requirements .reader-content ul {
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: 1.68;
+  padding-inline-start: 1.35rem;
+  margin-block-end: var(--space-4);
+}
+
+.requirements .reader-content li + li {
+  margin-block-start: var(--space-2);
+}
+
+.requirements .reader-content li::marker,
+.requirements .reader-content li strong {
+  color: var(--accent-link);
+}
+
+.requirements .requirement-source {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  margin-block-end: var(--space-2);
+}
+
+@media (max-width: 920px) {
+  .requirements .reader-toc {
+    max-height: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm 16mm;
+  }
+
+  :root[data-theme],
+  .portfolio[data-theme] {
+    color-scheme: light;
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f5f7f6;
+    --text-primary: #071f18;
+    --text-secondary: #2d423b;
+    --text-muted: #4b6159;
+    --accent-link: #855e14;
+    --border-subtle: #d5dfd9;
+    --border-strong: #b8c7bf;
+  }
+
+  body,
+  .portfolio {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: var(--text-primary) !important;
+    min-height: 0;
+  }
+
+  .portfolio::before,
+  .portfolio::after,
+  .grid-bg,
+  .skip,
+  .site-header,
+  .site-footer,
+  .document-actions,
+  .doc-tabs,
+  .reader-toc,
+  .trace-links,
+  .reader-next,
+  .reader-back {
+    display: none !important;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: none;
+  }
+
+  .page-head {
+    padding: 0 0 10pt;
+    margin-bottom: 12pt;
+  }
+
+  .page-head .sec-kicker::before {
+    content: "SALUTKU  /  ";
+  }
+
+  .page-head h1 {
+    font-size: 22pt;
+    margin: 6pt 0;
+  }
+
+  .page-head .intro {
+    font-size: 10.5pt;
+    line-height: 1.4;
+    max-width: none;
+  }
+
+  .reader-body {
+    display: block;
+  }
+
+  .reader-content section {
+    padding: 8pt 0;
+    margin-bottom: 8pt;
+    max-width: none;
+    break-inside: avoid;
+  }
+
+  .reader-content h2 {
+    font-size: 13pt;
+    margin-bottom: 4pt;
+  }
+
+  .reader-content h2 a {
+    display: none !important;
+  }
+
+  .reader-content section[id^="BR-"] h2::before,
+  .reader-content section[id^="PR-"] h2::before {
+    content: attr(data-code);
+    color: #0b3d2e;
+    font-family: var(--font-mono);
+    font-size: 10.5pt;
+    margin-inline-end: 6pt;
+  }
+
+  .reader-content h3 {
+    font-size: 10pt;
+    margin: 6pt 0 2pt;
+  }
+
+  .reader-content p,
+  .reader-content ul {
+    font-size: 10pt;
+    line-height: 1.38;
+    margin-block: 4pt;
+  }
+
+  .requirements .requirement-source {
+    font-size: 8.5pt;
+  }
+}
