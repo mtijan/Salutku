@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Partial Import & Period Immunity Sequence">
-  <title>Partial Import & Period Immunity Sequence</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Partial Import &amp; Period Immunity Sequence">
+  <title>Partial Import &amp; Period Immunity Sequence</title>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B3D2E"/>
@@ -29,7 +29,7 @@
   </defs>
 
   <rect class="bg" width="960" height="520"/>
-  <text x="32" y="38" class="title">Partial Import & Period Immunity Sequence</text>
+  <text x="32" y="38" class="title">Partial Import &amp; Period Immunity Sequence</text>
   <text x="32" y="56" class="sub">Immunity key (NIM, period, bill_type) with BEGIN IMMEDIATE re-validation</text>
   <line x1="32" y1="68" x2="928" y2="68" stroke="#DCE5E0" stroke-width="1"/>
   <rect x="39" y="88" width="152" height="40" class="box"/><text x="115" y="113" class="lbl">Admin SPA</text>

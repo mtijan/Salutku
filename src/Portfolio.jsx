@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowRight, ArrowUp, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
 import { copy } from './copy'
 import { projectCopy } from './projectCopy'
 import { ProjectReader, ProjectStory } from './Project'
@@ -143,10 +143,6 @@ function Home({ t, language, p }) {
   return (
     <>
       <section className="hero">
-        <div className="kicker">
-          <span className="kicker-dot" aria-hidden="true" />
-          {t.heroKicker}
-        </div>
         <h1 tabIndex={-1}>{t.title}</h1>
         <p className="intro">{t.intro}</p>
         <div className="hero-actions">
@@ -261,6 +257,54 @@ function Home({ t, language, p }) {
         </div>
       </section>
     </>
+  )
+}
+
+function LiveDemoCard({ live }) {
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => {
+    return () => clearTimeout(timerRef.current)
+  }, [])
+
+  async function copyNim() {
+    try {
+      await navigator.clipboard.writeText(live.nim)
+    } catch {
+      /* Clipboard may be unavailable in insecure contexts. */
+    }
+    setCopied(true)
+    clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 1800)
+  }
+
+  return (
+    <aside className="live-demo-card" aria-labelledby="live-demo-heading">
+      <div className="live-demo-copy">
+        <span className="badge badge-paid">{live.badge}</span>
+        <h2 id="live-demo-heading">{live.title}</h2>
+        <p>{live.desc}</p>
+      </div>
+      <div className="live-demo-actions">
+        <div className="live-demo-nim">
+          <span>{live.nimLabel}</span>
+          <code className="mono">{live.nim}</code>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={copyNim}>
+            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+            {copied ? live.copied : live.copy}
+          </button>
+        </div>
+        <a
+          className="btn btn-primary"
+          href={live.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {live.open} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </aside>
   )
 }
 
@@ -432,6 +476,7 @@ function PublicSite() {
                   <p className="intro">{t.guide}</p>
                 </div>
                 <Simulator t={t} language={language} flat showEdgeBar />
+                <LiveDemoCard live={t.liveDemo} />
                 <div className="page-footer-nav">
                   <Link className="inline-link" to="/">
                     {t.back} <ArrowRight size={16} aria-hidden="true" />

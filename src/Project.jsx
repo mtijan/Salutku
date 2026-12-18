@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, ArrowRight, Download, Maximize2, Minus, Network, Plus, Printer, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Maximize2, Minus, Network, Plus, X } from 'lucide-react'
 
 import './requirements.css'
 import sizes from './assets/diagrams/sizes.json'
@@ -237,22 +237,6 @@ export function ProjectReader({ p, kind, language }) {
             </Link>
           ))}
         </div>
-        {doc && (
-          <div className="document-actions">
-            <a
-              className="btn btn-secondary btn-sm"
-              href={'data:text/markdown;charset=utf-8,' + encodeURIComponent(markdown)}
-              download={'SALUTKU-' + filename}
-            >
-              <Download size={15} aria-hidden="true" />
-              {p.download}
-            </a>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
-              <Printer size={15} aria-hidden="true" />
-              {p.print}
-            </button>
-          </div>
-        )}
       </div>
 
       <div className="reader-body">

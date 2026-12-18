@@ -78,10 +78,15 @@ try {
   await page.getByRole('tab', { name: 'viewer' }).click()
   await page.locator('#architecture').getByText('Tidak').first().waitFor()
 
-  // 5. Simulator page (/demo) + edge states + tabs + ledger idempotency
+  // 5. Simulator page (/demo) + edge states + tabs + ledger idempotency + live demo card
   await page.goto(BASE + '/demo', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: /Multi-Tagihan/i }).click()
   await page.getByText('Budi Santoso').waitFor()
+  await page.locator('.live-demo-card').getByText('0000000001').waitFor()
+  const liveHref = await page.locator('.live-demo-card a').getAttribute('href')
+  if (liveHref !== 'https://salutcektagihan.web.id') throw new Error(`Unexpected live demo URL: ${liveHref}`)
+  await page.getByRole('button', { name: 'Salin NIM' }).click()
+  await page.locator('.live-demo-card').getByRole('button', { name: 'Disalin' }).waitFor()
   await page.screenshot({ path: path.join(evidenceDir, 'demo-1440-dark-id.png'), fullPage: true })
 
   // Edge state: invalid format
@@ -121,8 +126,27 @@ try {
     if (overflow) throw new Error(`Horizontal overflow on ${route}`)
   }
 
-  // 7. Diagram zoom dialog
+  // 7. All 4 diagrams render cleanly (no broken SVG) + zoom dialog
   await page.goto(BASE + '/project/diagrams', { waitUntil: 'networkidle' })
+  for (const lang of ['id', 'en']) {
+    const imgs = page.locator('.doc-diagram img')
+    const count = await imgs.count()
+    if (count !== 4) throw new Error(`Expected 4 diagrams for ${lang}, found ${count}`)
+    for (let i = 0; i < count; i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded()
+      await imgs.nth(i).evaluate(img => (img.complete ? null : new Promise(r => { img.onload = r; img.onerror = r })))
+      const ok = await imgs.nth(i).evaluate(img => img.complete && img.naturalWidth > 0)
+      if (!ok) throw new Error(`Broken diagram image #${i + 1} (${lang})`)
+    }
+    if (lang === 'id') {
+      await page.screenshot({ path: path.join(evidenceDir, 'diagram-3-1440-dark-id.png'), fullPage: false })
+      await page.locator('button.language').click()
+      await page.waitForTimeout(150)
+    }
+  }
+  await page.locator('button.language').click()
+  await page.waitForTimeout(150)
+  await page.locator('.doc-diagram button').first().scrollIntoViewIfNeeded()
   await page.locator('.doc-diagram button').first().click()
   await page.locator('dialog.diagram-zoom[open]').waitFor()
   await page.locator('dialog.diagram-zoom[open] button[type="submit"]').click()

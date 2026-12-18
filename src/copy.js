@@ -21,7 +21,6 @@ export const copy = {
     title: 'Sistem tagihan kampus yang dibangun untuk diaudit.',
     pageTitleHome: 'Sistem Administrasi & Keuangan',
     intro: 'Portal cek tagihan mahasiswa berbasis NIM dan dasbor keuangan React 19 + FastAPI. Cepat diakses dari ponsel, kebal dari penimpaan impor Excel, dan terikat ledger append-only.',
-    heroKicker: 'SCHEMA V11 · UT SALUT AWWABIN · v0.2.0',
     heroCta: 'Jalankan simulator',
     tryDemo: 'Coba simulator',
     read: 'Baca studi kasus',
@@ -70,6 +69,18 @@ export const copy = {
     simulator: 'Simulator & Edge States',
     simulatorHeading: 'Uji alur SALUTKU secara lokal.',
     guide: 'Gunakan NIM fiktif atau pilih tombol simulasi state di bawah untuk meninjau tampilan normal, loading, kosong, error validasi, tidak ditemukan (404), dan rate limit (429).',
+
+    liveDemo: {
+      badge: 'Live Portal',
+      title: 'Coba portal produksi secara langsung',
+      desc: 'Gunakan NIM uji khusus berikut pada salutcektagihan.web.id tanpa menyentuh data mahasiswa sungguhan. Mohon hormati batas rate limit aktif.',
+      nimLabel: 'NIM Uji',
+      nim: '0000000001',
+      url: 'https://salutcektagihan.web.id',
+      copy: 'Salin NIM',
+      copied: 'Disalin',
+      open: 'Buka Live Demo',
+    },
 
     edgeStates: [
       { key: 'partial', label: 'Lunas Sebagian' },
@@ -199,7 +210,7 @@ export const copy = {
       ['immunity', 'Imunitas impor & karantina baris', 'Mengunggah ulang file Excel atau CSV kerap menimpa nominal atau nomor BRIVA yang sudah dikoreksi admin. Pada SALUTKU, setiap unggahan mewajibkan tahun, semester, dan tanggal deadline yang dikunci pada token preview. Kunci imunitas ditetapkan pada kombinasi (NIM, periode, jenis_tagihan) dan diverifikasi ulang di dalam transaksi BEGIN IMMEDIATE saat commit. Baris baru yang aman tetap disimpan, sementara baris yang sudah ada atau bermasalah dikarantina ke daftar baris ditolak dengan keterangan rinci.'],
       ['ledger', 'Ledger append-only & pembayaran idempoten', 'Untuk menjaga jejak audit akuntansi, tabel bills menyimpan saldo dan status terakhir, sedangkan setiap perubahan pembayaran dicatat secara kronologis pada tabel payment_transactions yang bersifat append-only dengan trigger SQLite pencegah update maupun delete. Mulai schema v11, pencatatan pembayaran kasir memakai header Idempotency-Key dan tabel payment_requests agar klik ulang atau timeout jaringan tidak pernah menciptakan transaksi ganda.'],
       ['rbac', 'Kontrol akses 5 peran & privasi publik', 'Portal publik membatasi payload hanya pada identitas penting (NIM, nama, program studi, periode, rincian tagihan, dan BRIVA) tanpa mengekspos alamat, email, atau nomor telepon, serta melindungi endpoint lookup dengan rate limit per IP dan pencatatan hash NIM. Di panel admin, autentikasi memakai password hash PBKDF2-SHA256, cookie sesi HttpOnly, rate limit dua lapis (per IP dan per IP+email), serta RBAC 5 peran (super_admin, admin, admin_akademik, admin_keuangan, viewer) yang diverifikasi di sisi server.'],
-      ['scope', 'Simulator portofolio & batas publikasi', 'Seluruh data mahasiswa, NIM, dan nomor BRIVA pada simulator di situs ini adalah data fiktif yang berjalan sepenuhnya di peramban. Portal produksi SALUT Awwabin tidak ditautkan sebagai target uji bebas guna melindungi privasi data mahasiswa dan menghormati batas rate limit layanan aktif.'],
+      ['scope', 'Simulator portofolio & batas publikasi', 'Seluruh data mahasiswa, NIM, dan nomor BRIVA pada simulator di situs ini adalah data fiktif yang berjalan sepenuhnya di peramban. Untuk pengujian langsung pada portal produksi salutcektagihan.web.id, halaman Simulator menyediakan akses khusus menggunakan NIM uji 0000000001 agar privasi data mahasiswa sungguhan tetap terjaga dan batas rate limit layanan aktif dihormati.'],
     ],
   },
   en: {
@@ -224,7 +235,6 @@ export const copy = {
     title: 'Campus billing built to be audited.',
     pageTitleHome: 'Academic & Finance System',
     intro: 'Self-service NIM student bill lookup portal and React 19 + FastAPI finance dashboard. Fast on mobile, immune to Excel import overwrites, backed by an append-only ledger.',
-    heroKicker: 'SCHEMA V11 · UT SALUT AWWABIN · v0.2.0',
     heroCta: 'Launch simulator',
     tryDemo: 'Try simulator',
     read: 'Read case study',
@@ -273,6 +283,18 @@ export const copy = {
     simulator: 'Simulator & Edge States',
     simulatorHeading: 'Test SALUTKU flows locally.',
     guide: 'Use a fictional NIM or pick a state toggle below to inspect normal, loading, empty, validation error, not found (404), and rate limit (429) views.',
+
+    liveDemo: {
+      badge: 'Live Portal',
+      title: 'Try the live production portal',
+      desc: 'Use the dedicated test NIM below on salutcektagihan.web.id without touching real student records. Please respect active rate limits.',
+      nimLabel: 'Test NIM',
+      nim: '0000000001',
+      url: 'https://salutcektagihan.web.id',
+      copy: 'Copy NIM',
+      copied: 'Copied',
+      open: 'Open Live Demo',
+    },
 
     edgeStates: [
       { key: 'partial', label: 'Partially Paid' },
@@ -402,7 +424,7 @@ export const copy = {
       ['immunity', 'Import immunity & row-level quarantine', 'Re-uploading spreadsheets routinely risks overwriting amounts or BRIVA numbers already corrected by staff. In SALUTKU, every upload requires a year, semester, and deadline locked to the preview token. Immunity is keyed on (NIM, period, bill_type) and re-verified inside a BEGIN IMMEDIATE transaction on commit. Safe new rows proceed, while immune or invalid rows are quarantined with full comparison details.'],
       ['ledger', 'Append-only ledger & idempotent payments', 'To preserve accounting auditability, the bills table holds the latest balance and status while every payment event is appended chronologically to payment_transactions, guarded by SQLite triggers blocking updates and deletes. Since schema v11, cashier payment submissions use an Idempotency-Key header and payment_requests table so double-clicks or network timeouts never create duplicate ledger entries.'],
       ['rbac', '5-role RBAC & public privacy minimization', 'The public lookup payload is strictly minimized to NIM, full name, study program, billing period, bill breakdown, and BRIVA details—never exposing addresses, emails, or phone numbers—while logging only hashed NIMs behind IP rate limits. The admin panel enforces PBKDF2-SHA256 password hashing, HttpOnly session cookies, dual-layer login rate limits (per IP and per IP+email), and server-side 5-role RBAC.'],
-      ['scope', 'Portfolio simulator & publication boundary', 'All student names, NIMs, and BRIVA numbers in this site’s simulator are fictional records executing strictly inside the browser. The live SALUT Awwabin production portal is intentionally not linked as an open testing target to safeguard student privacy and respect active rate limits.'],
+      ['scope', 'Portfolio simulator & publication boundary', 'All student names, NIMs, and BRIVA numbers in this site’s simulator are fictional records executing strictly inside the browser. For hands-on testing on the live salutcektagihan.web.id production portal, the Simulator page links exclusively with the dedicated test NIM 0000000001 to safeguard real student privacy and respect active rate limits.'],
     ],
   },
 }

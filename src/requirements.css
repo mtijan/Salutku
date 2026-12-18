@@ -2,14 +2,6 @@
    SALUTKU-Portfolio — BRD/PRD Requirements Reader & Print Stylesheet
    ========================================================================== */
 
-.document-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block-start: var(--space-5);
-}
-
 .requirements .reader-toc {
   max-height: calc(100dvh - var(--header-height) - 3rem);
   overflow-y: auto;
@@ -79,7 +71,6 @@
   .skip,
   .site-header,
   .site-footer,
-  .document-actions,
   .doc-tabs,
   .reader-toc,
   .trace-links,

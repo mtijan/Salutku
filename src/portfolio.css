@@ -466,30 +466,6 @@ svg {
   max-width: 49rem;
 }
 
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-mono-sm);
-  letter-spacing: 0.04em;
-  color: var(--accent-link);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  padding-block: 0.3rem;
-  padding-inline: 0.75rem;
-  border-radius: var(--radius-pill);
-  margin-block-end: var(--space-5);
-}
-
-.kicker-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--status-paid-fg);
-  flex: none;
-}
-
 .hero h1 {
   font-family: var(--font-display);
   font-size: var(--text-display);
@@ -864,6 +840,74 @@ svg {
   margin-block: 0 var(--space-5);
 }
 
+/* Live Demo Card (/demo) */
+.live-demo-card {
+  margin-block-start: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-rail);
+  border-inline-start: 3px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.live-demo-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 38rem;
+}
+
+.live-demo-copy h2 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-block-start: var(--space-1);
+}
+
+.live-demo-copy p {
+  font-size: var(--text-ui);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.live-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.live-demo-nim {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding-block: 0.25rem;
+  padding-inline: 0.85rem 0.3rem;
+}
+
+.live-demo-nim span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.live-demo-nim code {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent-link);
+}
+
 .page-footer-nav {
   margin-block-start: var(--space-6);
   display: flex;
@@ -1034,6 +1078,21 @@ dialog.mobile-drawer::backdrop {
 
   .cell {
     padding: var(--space-5);
+  }
+
+  .live-demo-card {
+    padding: var(--space-5);
+  }
+
+  .live-demo-actions,
+  .live-demo-actions .btn-primary,
+  .live-demo-nim {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .live-demo-actions .btn-primary {
+    justify-content: center;
   }
 }
 
